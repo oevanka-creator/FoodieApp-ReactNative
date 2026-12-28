@@ -33,7 +33,7 @@ export default function RecipeDetailScreen(props) {
     >
       {/* recipe Image */}
       <View style={styles.imageContainer} testID="imageContainer">
-     
+        <Image source={{uri : recipe.recipeImage}} style={styles.recipeImage} />
       </View>
 
       {/* Back Button and Favorite Button */}
@@ -67,27 +67,57 @@ export default function RecipeDetailScreen(props) {
           >
             <Text style={styles.recipeTitle} testID="recipeTitle">
          
-              
+              {recipe.recipeName}
               </Text>
             <Text style={styles.recipeCategory} testID="recipeCategory">
+                {recipe.recipeCategory}
               </Text>
           </View>
           <View style={styles.miscContainer} testID="miscContainer">
-        
-      </View>
+
+            <View style={styles.miscItem}>
+                <Text style={styles.miscIcon}>🕒</Text>
+                <Text style={styles.miscText}>35 Mins</Text>
+            </View>
+
+            <View style={styles.miscItem}>
+                <Text style={styles.miscIcon}>👥</Text>
+                <Text style={styles.miscText}>03 Servings</Text>
+            </View>
+
+            <View style={styles.miscItem}>
+                <Text style={styles.miscIcon}>🔥</Text>
+                <Text style={styles.miscText}>103 Cal</Text>
+            </View>
+
+            <View style={styles.miscItem}>
+                <Text style={styles.miscIcon}>🎚️</Text>
+                <Text style={styles.miscText}>Medium</Text>
+            </View>
+         </View>
+        </View>
 
       {/* Ingredients */}
       <View style={styles.sectionContainer}>
-     
+         
+          <Text style={styles.sectionTitle}>Ingredients</Text>
+        
+            {recipe.ingredients.map((i, index) => (
+                <View style={styles.ingredientItem} key={index}>
+                    <View style={styles.ingredientBullet} />
+                    <Text style={styles.ingredientText}>
+                        {i.measure} {i.ingredientName}
+                    </Text>
+                </View>
+            ))}    
       </View>
 
       {/* Instructions */}
       <View style={styles.sectionContainer} testID="sectionContainer">
-        
+        <Text style={styles.sectionTitle}>Instructions</Text>
+        <Text style={styles.instructionsText}>{recipe.recipeInstructions}</Text>
         </View>
           {/* Description */}
-         
-        </View>
     </ScrollView>
   );
 }
